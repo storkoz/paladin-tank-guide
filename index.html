@@ -7,128 +7,53 @@
 
 <style>
 :root {
-    --bg: #0e1015;
+    --bg: #0f1115;
     --card: #161922;
-    --text: #f1f1f1;
-    --muted: #9aa0aa;
-    --accent: #f5c542;
+    --text: #eaeaea;
+    --muted: #888c9b;
+    --accent: #f4c430;
     --border: #262a36;
+    --hover: #1f2230;
 }
 
-* {
-    box-sizing: border-box;
-    font-family: Inter, Arial, sans-serif;
-}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Inter, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height:1.6; }
+.container { max-width: 1200px; margin:auto; padding:20px; }
+header { position: sticky; top:0; background: var(--card); padding:20px; border-bottom:1px solid var(--border); z-index:100; }
+header h1 { font-size:2.5rem; color: var(--accent); margin-bottom:5px; }
+nav { display:flex; gap:15px; flex-wrap:wrap; }
+nav a { color: var(--text); text-decoration:none; font-weight:bold; padding:5px 10px; border-radius:6px; }
+nav a:hover { background: var(--hover); }
 
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-}
+.section { background: var(--card); border:1px solid var(--border); border-radius:14px; padding:30px; margin:30px 0; transition: 0.3s; }
+.section:hover { background: var(--hover); }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 40px 20px;
-}
+h2 { color: var(--accent); margin-bottom:15px; }
+h3 { margin-top:20px; margin-bottom:10px; }
 
-header {
-    text-align: center;
-    margin-bottom: 50px;
-}
+ul { padding-left:20px; margin-bottom:10px; }
 
-header h1 {
-    font-size: 2.6rem;
-}
+.code-box { background:#0b0d12; border:1px solid var(--border); border-radius:10px; padding:15px; font-family: monospace; font-size:0.9rem; overflow-x:auto; }
+button.copy { margin-top:10px; background: var(--accent); color:#000; border:none; padding:10px 16px; border-radius:8px; font-weight:bold; cursor:pointer; transition:0.3s; }
+button.copy:hover { opacity:0.85; }
 
-header span {
-    color: var(--accent);
-}
+.selector { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+.selector button { flex:1; padding:12px; border:1px solid var(--border); border-radius:10px; background:#0b0d12; color: var(--text); cursor:pointer; font-weight:bold; transition:0.3s; }
+.selector button.active { background: var(--accent); color:#000; }
 
-.section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 30px;
-    margin-bottom: 30px;
-}
+.spells { display:grid; grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); gap:15px; margin-top:20px; }
+.spell { text-align:center; position:relative; }
+.spell img { width:48px; height:48px; border-radius:8px; border:1px solid var(--border); cursor:pointer; transition:0.3s; }
+.spell img:hover { transform:scale(1.1); }
+.tooltip { visibility:hidden; width:140px; background:#262a36; color:#fff; text-align:center; padding:5px 10px; border-radius:6px; position:absolute; z-index:10; bottom:110%; left:50%; transform:translateX(-50%); opacity:0; transition:0.3s; font-size:0.8rem; }
+.spell:hover .tooltip { visibility:visible; opacity:1; }
 
-.section h2 {
-    color: var(--accent);
-    margin-bottom: 15px;
-}
-
-.selector {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.selector button {
-    flex: 1;
-    padding: 12px;
-    background: #0b0d12;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.selector button.active {
-    background: var(--accent);
-    color: #000;
-}
-
-.code-box {
-    background: #0b0d12;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 15px;
-    font-family: monospace;
-    overflow-x: auto;
-}
-
-button.copy {
-    margin-top: 10px;
-    background: var(--accent);
-    color: #000;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.spells {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.spell {
-    text-align: center;
-}
-
-.spell img {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-}
-
-.footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-top: 40px;
-}
+.footer { text-align:center; color:var(--muted); font-size:0.9rem; margin:40px 0 20px 0; }
+@media(max-width:600px){nav { flex-direction:column; }}
 </style>
 
 <script>
-// ===== SAISON AUTO =====
+// ===== SAISON =====
 const season = "Saison 4 – The War Within";
 
 // ===== TALENTS =====
@@ -137,32 +62,56 @@ const talents = {
     raid:  "CAAAAAAAAAAAAAAAAAAAAAAAQSSSkSSJJJJJRikgkQAAAAAAAgE"
 };
 
-function switchBuild(type) {
+function switchBuild(type){
     document.getElementById("talents").innerText = talents[type];
     document.querySelectorAll(".selector button").forEach(b => b.classList.remove("active"));
     document.getElementById(type).classList.add("active");
 }
 
-function copyTalents() {
+function copyTalents(){
     navigator.clipboard.writeText(document.getElementById("talents").innerText);
     alert("Talents copiés !");
 }
 
-window.onload = () => switchBuild("mplus");
+window.onload = () => {
+    switchBuild("mplus");
+    document.getElementById("season").innerText = season;
+};
 </script>
-</head>
 
 <body>
 <div class="container">
 
 <header>
-    <h1>Guide Paladin Tank <span>Protection</span></h1>
+    <h1>Guide Paladin Tank – Protection</h1>
     <p id="season"></p>
-    <script>document.getElementById("season").innerText = season;</script>
+    <nav>
+        <a href="#presentation">Présentation</a>
+        <a href="#talents">Talents</a>
+        <a href="#rotation">Rotation</a>
+        <a href="#stats">Stats</a>
+        <a href="#community">Communauté</a>
+    </nav>
 </header>
 
-<section class="section">
-    <h2>Sélection du build</h2>
+<section id="presentation" class="section">
+    <h2>Présentation du Paladin Tank</h2>
+    <p>Le Paladin Protection est un tank solide, orienté mitigation active, contrôle et utilité de groupe. Il excelle en Mythic+ grâce à sa survie constante et sa capacité à protéger le groupe.</p>
+    <h3>Forces</h3>
+    <ul>
+        <li>Mitigation élevée et constante</li>
+        <li>Excellente utilité de groupe</li>
+        <li>Bon contrôle d’add et AoE</li>
+    </ul>
+    <h3>Faiblesses</h3>
+    <ul>
+        <li>Moins mobile que d'autres tanks</li>
+        <li>Repose sur la gestion de puissance sacrée</li>
+    </ul>
+</section>
+
+<section id="talents" class="section">
+    <h2>Talents</h2>
 
     <div class="selector">
         <button id="mplus" onclick="switchBuild('mplus')">Mythic+</button>
@@ -171,43 +120,40 @@ window.onload = () => switchBuild("mplus");
 
     <div class="code-box" id="talents"></div>
     <button class="copy" onclick="copyTalents()">Copier les talents</button>
-</section>
 
-<section class="section">
-    <h2>Sorts clés</h2>
-
+    <h3>Sorts clés</h3>
     <div class="spells">
         <div class="spell">
             <img src="https://wow.zamimg.com/images/wow/icons/large/ability_paladin_shieldofthetemplar.jpg">
-            <p>Bouclier du vertueux</p>
+            <div class="tooltip">Bouclier du vertueux</div>
         </div>
         <div class="spell">
             <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_avengersshield.jpg">
-            <p>Bouclier du vengeur</p>
+            <div class="tooltip">Bouclier du vengeur</div>
         </div>
         <div class="spell">
             <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_ardentdefender.jpg">
-            <p>Gardien des anciens rois</p>
+            <div class="tooltip">Gardien des anciens rois</div>
         </div>
         <div class="spell">
             <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_divineshield.jpg">
-            <p>Bénédiction de protection</p>
+            <div class="tooltip">Bénédiction de protection</div>
         </div>
     </div>
 </section>
 
-<section class="section">
-    <h2>Priorités générales</h2>
+<section id="rotation" class="section">
+    <h2>Rotation & Priorités</h2>
     <ul>
-        <li>Maintenir le Bouclier du vertueux actif</li>
-        <li>Anticiper les dégâts avec les défensifs</li>
-        <li>Utiliser les utilitaires pour le groupe</li>
-        <li>Jouer propre, pas greedy</li>
+        <li>Maintenir Bouclier du vertueux actif</li>
+        <li>Gérer les défensifs avant les gros dégâts</li>
+        <li>Utiliser les utilitaires pour aider le groupe</li>
+        <li>Ne pas surcap la puissance sacrée</li>
     </ul>
 </section>
 
-<section class="section">
-    <h2>Stat Priority</h2>
+<section id="stats" class="section">
+    <h2>Statistiques & Optimisation</h2>
     <ul>
         <li>Hâte</li>
         <li>Maîtrise</li>
@@ -216,12 +162,9 @@ window.onload = () => switchBuild("mplus");
     </ul>
 </section>
 
-<section class="section">
-    <h2>Message à la communauté</h2>
-    <p>
-        Ce guide est conçu pour être simple, efficace et mis à jour.
-        L’objectif : progresser ensemble et jouer correctement le Paladin Tank.
-    </p>
+<section id="community" class="section">
+    <h2>Communauté</h2>
+    <p>Ce guide est utilisé et expliqué en stream. L’objectif : progresser ensemble et jouer proprement le Paladin Tank.</p>
 </section>
 
 <div class="footer">
@@ -231,4 +174,3 @@ window.onload = () => switchBuild("mplus");
 </div>
 </body>
 </html>
-
