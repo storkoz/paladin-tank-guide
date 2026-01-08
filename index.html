@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Paladin Tank – Protection</title>
+
+<style>
+:root {
+    --bg: #0e1015;
+    --card: #161922;
+    --text: #f1f1f1;
+    --muted: #9aa0aa;
+    --accent: #f5c542;
+    --border: #262a36;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Inter, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 2.6rem;
+}
+
+header span {
+    color: var(--accent);
+}
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.section h2 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.selector button {
+    flex: 1;
+    padding: 12px;
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.selector button.active {
+    background: var(--accent);
+    color: #000;
+}
+
+.code-box {
+    background: #0b0d12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    font-family: monospace;
+    overflow-x: auto;
+}
+
+button.copy {
+    margin-top: 10px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.spells {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.spell {
+    text-align: center;
+}
+
+.spell img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+</style>
+
+<script>
+// ===== SAISON AUTO =====
+const season = "Saison 4 – The War Within";
+
+// ===== TALENTS =====
+const talents = {
+    mplus: "CAAAAAAAAAAAAAAAAAAAAAAAQSSSgkkkEJRJJRikgkQAAAAAAAgE",
+    raid:  "CAAAAAAAAAAAAAAAAAAAAAAAQSSSkSSJJJJJRikgkQAAAAAAAgE"
+};
+
+function switchBuild(type) {
+    document.getElementById("talents").innerText = talents[type];
+    document.querySelectorAll(".selector button").forEach(b => b.classList.remove("active"));
+    document.getElementById(type).classList.add("active");
+}
+
+function copyTalents() {
+    navigator.clipboard.writeText(document.getElementById("talents").innerText);
+    alert("Talents copiés !");
+}
+
+window.onload = () => switchBuild("mplus");
+</script>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Guide Paladin Tank <span>Protection</span></h1>
+    <p id="season"></p>
+    <script>document.getElementById("season").innerText = season;</script>
+</header>
+
+<section class="section">
+    <h2>Sélection du build</h2>
+
+    <div class="selector">
+        <button id="mplus" onclick="switchBuild('mplus')">Mythic+</button>
+        <button id="raid" onclick="switchBuild('raid')">Raid</button>
+    </div>
+
+    <div class="code-box" id="talents"></div>
+    <button class="copy" onclick="copyTalents()">Copier les talents</button>
+</section>
+
+<section class="section">
+    <h2>Sorts clés</h2>
+
+    <div class="spells">
+        <div class="spell">
+            <img src="https://wow.zamimg.com/images/wow/icons/large/ability_paladin_shieldofthetemplar.jpg">
+            <p>Bouclier du vertueux</p>
+        </div>
+        <div class="spell">
+            <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_avengersshield.jpg">
+            <p>Bouclier du vengeur</p>
+        </div>
+        <div class="spell">
+            <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_ardentdefender.jpg">
+            <p>Gardien des anciens rois</p>
+        </div>
+        <div class="spell">
+            <img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_divineshield.jpg">
+            <p>Bénédiction de protection</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Priorités générales</h2>
+    <ul>
+        <li>Maintenir le Bouclier du vertueux actif</li>
+        <li>Anticiper les dégâts avec les défensifs</li>
+        <li>Utiliser les utilitaires pour le groupe</li>
+        <li>Jouer propre, pas greedy</li>
+    </ul>
+</section>
+
+<section class="section">
+    <h2>Stat Priority</h2>
+    <ul>
+        <li>Hâte</li>
+        <li>Maîtrise</li>
+        <li>Polyvalence</li>
+        <li>Coup critique</li>
+    </ul>
+</section>
+
+<section class="section">
+    <h2>Message à la communauté</h2>
+    <p>
+        Ce guide est conçu pour être simple, efficace et mis à jour.
+        L’objectif : progresser ensemble et jouer correctement le Paladin Tank.
+    </p>
+</section>
+
+<div class="footer">
+    © Guide Paladin Tank – StorkoZ
+</div>
+
+</div>
+</body>
+</html>
 
